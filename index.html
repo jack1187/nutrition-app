@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>一日三餐营养评估</title>
+    <title data-i18n="app_title">一日三餐营养评估</title>
     <!-- Tailwind CSS v3 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
@@ -70,8 +70,18 @@
         <div class="container mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center space-x-2">
                 <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/dae783a0f1884097845bf18dfb91c105~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202602171500258193CFB38196F048B14A&rrcfp=f06b921b&x-expires=1773903670&x-signature=Hf3ZQrKRKa7qY3K%2F4lLPnrA7%2FQM%3D" alt="Logo" class="h-8 w-8">
-                <h1 class="text-xl font-bold text-primary">营养评估</h1>
+                <h1 class="text-xl font-bold text-primary" data-i18n="app_name">营养评估</h1>
             </div>
+            <div class="flex items-center space-x-4">
+                <span id="current-date" class="text-gray-600 font-medium"></span>
+                <div class="flex items-center space-x-2">
+                    <button id="lang-switch" class="px-3 py-1 rounded-full bg-light hover:bg-primary hover:text-white transition-all-300 text-sm">
+                        <span data-i18n="switch_lang">English</span>
+                    </button>
+                    <button id="user-profile" class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center">
+                        <i class="fa fa-user"></i>
+                    </button>
+                </div>
             <div class="flex items-center space-x-4">
                 <span id="current-date" class="text-gray-600 font-medium"></span>
                 <button id="user-profile" class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center">
@@ -89,22 +99,22 @@
             <section id="home-page" class="page active animate-fade-in">
                 <!-- 今日概览卡片 -->
                 <div class="bg-white rounded-xl p-6 mb-6 card-shadow">
-                    <h2 class="text-xl font-bold text-gray-800 mb-4">今日营养概览</h2>
+                    <h2 class="text-xl font-bold text-gray-800 mb-4" data-i18n="today_overview">今日营养概览</h2>
                     <div class="grid grid-cols-3 gap-4 mb-6">
                         <div class="bg-light rounded-lg p-4 text-center">
-                            <p class="text-sm text-gray-600 mb-1">卡路里</p>
+                            <p class="text-sm text-gray-600 mb-1" data-i18n="calories">卡路里</p>
                             <p class="text-2xl font-bold text-primary" id="calories-today">1,240</p>
-                            <p class="text-xs text-gray-500">/ 2,000 kcal</p>
+                            <p class="text-xs text-gray-500" data-i18n="daily_goal">/ 2,000 kcal</p>
                         </div>
                         <div class="bg-light rounded-lg p-4 text-center">
-                            <p class="text-sm text-gray-600 mb-1">蛋白质</p>
+                            <p class="text-sm text-gray-600 mb-1" data-i18n="protein">蛋白质</p>
                             <p class="text-2xl font-bold text-primary" id="protein-today">68</p>
-                            <p class="text-xs text-gray-500">/ 120 g</p>
+                            <p class="text-xs text-gray-500" data-i18n="daily_goal">/ 120 g</p>
                         </div>
                         <div class="bg-light rounded-lg p-4 text-center">
-                            <p class="text-sm text-gray-600 mb-1">完成度</p>
+                            <p class="text-sm text-gray-600 mb-1" data-i18n="progress">完成度</p>
                             <p class="text-2xl font-bold text-primary" id="progress-today">62%</p>
-                            <p class="text-xs text-gray-500">今日目标</p>
+                            <p class="text-xs text-gray-500" data-i18n="daily_goal">今日目标</p>
                         </div>
                     </div>
                     <div class="w-full bg-gray-200 rounded-full h-2.5">
@@ -116,7 +126,7 @@
                 <div class="mb-6">
                     <button id="quick-add-meal" class="w-full bg-primary hover:bg-dark text-white font-medium py-4 px-6 rounded-xl transition-all-300 flex items-center justify-center">
                         <i class="fa fa-plus-circle mr-2"></i>
-                        <span>快速记录餐食</span>
+                        <span data-i18n="quick_add">快速记录餐食</span>
                     </button>
                 </div>
 
@@ -608,6 +618,166 @@
         </div>
     </div>
 
+    <!-- 国际化翻译数据 -->
+    <script>
+        // 翻译数据
+        const translations = {
+            zh: {
+                app_title: "一日三餐营养评估",
+                app_name: "营养评估",
+                switch_lang: "English",
+                today_overview: "今日营养概览",
+                calories: "卡路里",
+                protein: "蛋白质",
+                progress: "完成度",
+                daily_goal: "今日目标",
+                quick_add: "快速记录餐食",
+                today_meals: "今日餐食",
+                breakfast: "早餐",
+                lunch: "午餐",
+                dinner: "晚餐",
+                snack: "加餐",
+                not_recorded: "尚未记录",
+                click_to_add: "点击添加",
+                health_tips: "今日健康提示",
+                water_intake: "水分摄入",
+                water_suggestion: "建议今天再喝 1,200ml 水，保持身体水分平衡。",
+                nutrition_balance: "营养均衡",
+                protein_good: "今日蛋白质摄入良好，继续保持！",
+                add_meal: "添加餐食",
+                select_meal_type: "选择餐次",
+                search_food: "搜索食物",
+                enter_food_name: "输入食物名称...",
+                common_foods: "常见食物",
+                portion_adjustment: "份量调整",
+                add_to_record: "添加到餐食记录",
+                nutrition_intake: "营养素摄入",
+                day: "日",
+                week: "周",
+                month: "月",
+                nutrition_distribution: "营养素分布",
+                historical_trends: "历史趋势",
+                user_profile: "用户信息",
+                record_days: "记录天数",
+                achieved_goals: "达成目标",
+                completion_rate: "完成率",
+                nutrition_goals: "营养目标",
+                daily_calorie_goal: "每日卡路里目标",
+                protein_goal: "蛋白质目标",
+                carbs_goal: "碳水化合物目标",
+                fat_goal: "脂肪目标",
+                app_settings: "应用设置",
+                daily_reminder: "每日提醒",
+                auto_save: "自动保存",
+                export_data: "导出数据",
+                clear_data: "清除数据",
+                wheat_bread: "全麦面包",
+                milk: "牛奶",
+                rice: "米饭",
+                green_vegetables: "炒青菜",
+                chicken_breast: "鸡胸肉",
+                food_added: "食物添加成功！",
+                grams: "克",
+                pieces: "片",
+                bowls: "碗",
+                servings: "份",
+                milliliters: "ml"
+            },
+            en: {
+                app_title: "Daily Nutrition Tracker",
+                app_name: "Nutrition Tracker",
+                switch_lang: "中文",
+                today_overview: "Today's Nutrition Overview",
+                calories: "Calories",
+                protein: "Protein",
+                progress: "Progress",
+                daily_goal: "Daily Goal",
+                quick_add: "Quick Add Meal",
+                today_meals: "Today's Meals",
+                breakfast: "Breakfast",
+                lunch: "Lunch",
+                dinner: "Dinner",
+                snack: "Snack",
+                not_recorded: "Not Recorded",
+                click_to_add: "Click to Add",
+                health_tips: "Health Tips",
+                water_intake: "Water Intake",
+                water_suggestion: "建议今天再喝 1,200ml 水，保持身体水分平衡。",
+                nutrition_balance: "Nutrition Balance",
+                protein_good: "Good protein intake today, keep it up!",
+                add_meal: "Add Meal",
+                select_meal_type: "Select Meal Type",
+                search_food: "Search Food",
+                enter_food_name: "Enter food name...",
+                common_foods: "Common Foods",
+                portion_adjustment: "Portion Adjustment",
+                add_to_record: "Add to Record",
+                nutrition_intake: "Nutrition Intake",
+                day: "Day",
+                week: "Week",
+                month: "Month",
+                nutrition_distribution: "Nutrition Distribution",
+                historical_trends: "Historical Trends",
+                user_profile: "User Profile",
+                record_days: "Record Days",
+                achieved_goals: "Achieved Goals",
+                completion_rate: "Completion Rate",
+                nutrition_goals: "Nutrition Goals",
+                daily_calorie_goal: "Daily Calorie Goal",
+                protein_goal: "Protein Goal",
+                carbs_goal: "Carbs Goal",
+                fat_goal: "Fat Goal",
+                app_settings: "App Settings",
+                daily_reminder: "Daily Reminder",
+                auto_save: "Auto Save",
+                export_data: "Export Data",
+                clear_data: "Clear Data",
+                wheat_bread: "Whole Wheat Bread",
+                milk: "Milk",
+                rice: "Rice",
+                green_vegetables: "Stir-fried Vegetables",
+                chicken_breast: "Chicken Breast",
+                food_added: "Food added successfully!",
+                grams: "g",
+                pieces: "pieces",
+                bowls: "bowl",
+                servings: "serving",
+                milliliters: "ml"
+            }
+        };
+
+        // 当前语言
+        let currentLang = 'zh';
+
+        // 切换语言函数
+        function switchLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            
+            // 更新图表
+            updateCharts();
+            
+            // 保存语言设置
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // 更新图表（处理语言相关的标签）
+        function updateCharts() {
+            // 这里会在初始化图表后实现
+        }
+
+        // 初始化语言设置
+        function initLanguage() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'zh';
+            switchLanguage(savedLang);
+        }
+    </script>
+
     <!-- 食物数据库 -->
     <script>
         // 食物数据库
@@ -829,6 +999,14 @@
 
         // 初始化页面
         document.addEventListener('DOMContentLoaded', function() {
+            // 初始化语言设置
+            initLanguage();
+            
+            // 语言切换按钮事件
+            document.getElementById('lang-switch').addEventListener('click', function() {
+                const newLang = currentLang === 'zh' ? 'en' : 'zh';
+                switchLanguage(newLang);
+            });
             // 设置当前日期
             const today = new Date();
             const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
